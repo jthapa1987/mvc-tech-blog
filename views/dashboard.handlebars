@@ -1,0 +1,14 @@
+<h2>Your Dashboard</h2>
+<a href="/dashboard/new" class="btn-new">+ New Post</a>
+
+{{#each posts}}
+  <div class="post-card">
+    <h3><a href="/dashboard/edit/{{id}}">{{title}}</a></h3>
+    <p>Posted on {{format_date created_at}}</p>
+    <form action="/dashboard/delete/{{id}}" method="POST">
+      <button type="submit" class="btn-delete">Delete</button>
+    </form>
+  </div>
+{{else}}
+  <p>You haven't created any posts yet.</p>
+{{/each}}
